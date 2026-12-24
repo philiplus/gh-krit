@@ -1,0 +1,4 @@
+{
+  "name": "gh-krit",
+  "image": "mcr.microsoft.com/devcontainers/rust:1"
+}
