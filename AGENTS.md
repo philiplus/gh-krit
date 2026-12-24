@@ -18,6 +18,19 @@ Critiques a GitHub repo or local folder on 43 checks, scores it, and applies fix
 - Linux app: `mise exec -- cargo run -p krit-linux -- owner/repo`
 - Install for this user: `clients/linux/install.sh`
 
+## Picking up work
+
+Tasks live on the local Rattleboard board, project `KRIT` (MCP server `rattleboard`, or the `rattleboard` command). Without access to it, use GitHub issues.
+
+1. `next_task` with project `KRIT`, or take the task you were given. Skip tasks that are blocked. Tasks labelled `Needs owner` need the owner's answer first: ask, don't assume.
+2. `claim_task` with your agent name, and keep the claim key. If it's refused, take another task; never use `force` unless the owner says so.
+3. Work in your own worktree, so agents don't share a checkout: `git worktree add ../gh-krit-worktrees/KRIT-12 -b krit-12-short-name origin/main`
+4. Stuck? Set `agent_session` to `blocked` and say why in the notes.
+5. Finished? Run the tests and the linter, push the branch, and open a pull request with the task id in its title. Add the pull request to the task as `evidence`, append a note with what you did and what you didn't test, move the task to `Review`, and release it.
+6. The owner merges. After that, set `commit_id` to the merged commit, move the task to `Done`, and remove the worktree.
+
+Can't finish? Push what you have, write down where you stopped, move the task back to `To Do`, and release it. Found something else? Add a task rather than widening this one. Notes should make sense to someone who hasn't seen your chat.
+
 ## Rules
 
 - No rules, scoring or advice in a client. If two clients would need it, it belongs in the core.
