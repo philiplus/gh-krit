@@ -1,0 +1,34 @@
+[
+  {
+    "id": "first_impression",
+    "name": "First Impression & Discoverability"
+  },
+  {
+    "id": "gfm_docs",
+    "name": "GFM Mastery & Docs Craft"
+  },
+  {
+    "id": "pages_releases",
+    "name": "GitHub Pages & Releases"
+  },
+  {
+    "id": "cicd_actions",
+    "name": "CI/CD & GitHub Actions"
+  },
+  {
+    "id": "security_supply_chain",
+    "name": "Security & Supply Chain"
+  },
+  {
+    "id": "community_dx",
+    "name": "Community Health & DX"
+  },
+  {
+    "id": "governance_alive",
+    "name": "Governance & Projects v2"
+  },
+  {
+    "id": "ai_agent_readiness",
+    "name": "AI & Coding Agent Readiness"
+  }
+]

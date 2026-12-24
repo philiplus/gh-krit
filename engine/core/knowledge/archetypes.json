@@ -1,0 +1,77 @@
+[
+  {
+    "id": "default",
+    "name": "Balanced",
+    "description": "All-around weighting across presentation, docs, CI, security, community, and AI readiness.",
+    "weights": {
+      "first_impression": 18,
+      "gfm_docs": 16,
+      "pages_releases": 10,
+      "cicd_actions": 16,
+      "security_supply_chain": 14,
+      "community_dx": 12,
+      "governance_alive": 6,
+      "ai_agent_readiness": 8
+    }
+  },
+  {
+    "id": "oss-library",
+    "name": "OSS Library / CLI",
+    "description": "Prioritizes quickstart docs, SemVer releases, supply-chain security, and contributor UX.",
+    "weights": {
+      "first_impression": 16,
+      "gfm_docs": 17,
+      "pages_releases": 13,
+      "cicd_actions": 16,
+      "security_supply_chain": 14,
+      "community_dx": 12,
+      "governance_alive": 5,
+      "ai_agent_readiness": 7
+    }
+  },
+  {
+    "id": "web-app",
+    "name": "Web App / Product",
+    "description": "Prioritizes hero visuals, live Pages/demo URL, CI/CD reliability, and AI maintainability.",
+    "weights": {
+      "first_impression": 20,
+      "gfm_docs": 14,
+      "pages_releases": 14,
+      "cicd_actions": 16,
+      "security_supply_chain": 12,
+      "community_dx": 8,
+      "governance_alive": 6,
+      "ai_agent_readiness": 10
+    }
+  },
+  {
+    "id": "portfolio-showcase",
+    "name": "Portfolio Showcase",
+    "description": "Maximizes 5-second visual pop, interactive GitHub Pages demo, and polished GFM storytelling.",
+    "weights": {
+      "first_impression": 26,
+      "gfm_docs": 22,
+      "pages_releases": 16,
+      "cicd_actions": 12,
+      "security_supply_chain": 6,
+      "community_dx": 6,
+      "governance_alive": 4,
+      "ai_agent_readiness": 8
+    }
+  },
+  {
+    "id": "private-team",
+    "name": "Private Team Repo",
+    "description": "Focuses on CI minute efficiency (2,000-min budget), $0 security workarounds, DX, and AGENTS.md.",
+    "weights": {
+      "first_impression": 8,
+      "gfm_docs": 16,
+      "pages_releases": 6,
+      "cicd_actions": 22,
+      "security_supply_chain": 16,
+      "community_dx": 12,
+      "governance_alive": 6,
+      "ai_agent_readiness": 14
+    }
+  }
+]

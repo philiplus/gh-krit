@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=gh-krit
+Comment=Critique and improve GitHub repositories
+Exec=gh-krit-app
+Icon=preferences-system-symbolic
+Terminal=false
+Categories=Development;
+StartupWMClass=io.github.philiplus.GhKrit

@@ -1,0 +1,79 @@
+[
+  {
+    "category": "CI/CD",
+    "name": "GitHub Actions Standard Runners",
+    "public": "Unlimited free minutes on Ubuntu, Windows & macOS standard runners + self-hosted.",
+    "private": "2,000 Linux min/mo ($12 compute), 500 MB artifacts, 10 GB cache.",
+    "workaround": "Use ubuntu-latest, add concurrency cancel-in-progress, enable cache, and path filters."
+  },
+  {
+    "category": "Hosting",
+    "name": "GitHub Pages (Docs & Live Demos)",
+    "public": "FREE: 1 GB published site, 100 GB/mo soft BW, custom domain + HTTPS, unlimited builds/hr via Actions.",
+    "private": "NOT FREE (requires GitHub Pro / Team / Enterprise).",
+    "workaround": "Deploy private previews/docs via Cloudflare Pages, Vercel, or Netlify free tier."
+  },
+  {
+    "category": "Security",
+    "name": "Repository Rulesets & Branch Protection",
+    "public": "FREE: PR reviews, required status checks, linear history, block force-push, tag rules.",
+    "private": "NOT FREE (requires GitHub Pro / Team / Enterprise).",
+    "workaround": "Enforce local pre-commit / Husky + lint-staged hooks + PR CI checks."
+  },
+  {
+    "category": "Security",
+    "name": "Secret Scanning & Push Protection",
+    "public": "FREE: 230+ partner patterns, partner revocation alerts, and pre-push secret blocking.",
+    "private": "NOT FREE (requires GitHub Secret Protection add-on).",
+    "workaround": "Run gitleaks/gitleaks-action or TruffleHog in CI + local pre-commit gitleaks hook."
+  },
+  {
+    "category": "Security",
+    "name": "CodeQL & SARIF Security Tab",
+    "public": "FREE: CodeQL scanning, OpenSSF Scorecard SARIF, merge protection, 2-min `gh secure`.",
+    "private": "NOT FREE (requires GitHub Code Security add-on).",
+    "workaround": "Run Semgrep CE, Trivy, Ruff/Bandit/ESLint in CI and print to $GITHUB_STEP_SUMMARY."
+  },
+  {
+    "category": "Security",
+    "name": "Dependabot (Alerts, Security & Version PRs)",
+    "public": "FREE: Dependency Graph, Alerts, Security PRs, `.github/dependabot.yml`.",
+    "private": "100% FREE on Private repos too!",
+    "workaround": "Use `groups:` in dependabot.yml to batch updates weekly and conserve private CI minutes."
+  },
+  {
+    "category": "Supply Chain",
+    "name": "SLSA Attestations & Immutable Releases",
+    "public": "BOTH FREE: `actions/attest-build-provenance` + Immutable Releases (GA Oct 2025).",
+    "private": "Immutable Releases FREE; Artifact Attestations require Enterprise.",
+    "workaround": "Publish SHA-256 checksums.txt alongside Immutable Releases."
+  },
+  {
+    "category": "DX",
+    "name": "GitHub Codespaces (Cloud Dev)",
+    "public": "FREE: 120 core-hours/mo + 15 GB-month storage on personal accounts.",
+    "private": "FREE: 120 core-hours/mo + 15 GB-month storage on personal accounts.",
+    "workaround": "Add a lightweight `.devcontainer/devcontainer.json` for 1-click browser onboarding."
+  },
+  {
+    "category": "Distribution",
+    "name": "GitHub Packages & GHCR",
+    "public": "FREE unlimited storage & bandwidth for public packages/containers.",
+    "private": "500 MB storage + 1 GB data transfer/month.",
+    "workaround": "Use multi-stage Alpine/distroless builds + prune untagged manifests on schedule."
+  },
+  {
+    "category": "Governance",
+    "name": "Projects v2, Issues & Discussions",
+    "public": "ALL FREE: Table/Board/Roadmap Projects v2, YAML Issue Forms, Discussions, Wiki.",
+    "private": "Projects v2 & YAML Issue Forms FREE; Wiki requires paid plan.",
+    "workaround": "Put docs in a versioned `docs/` folder in Git (better for PRs and AI agents than Wiki!)."
+  },
+  {
+    "category": "AI & Agents",
+    "name": "AGENTS.md, Copilot Instructions & gh-aw",
+    "public": "100% FREE Git files + Copilot Free AI Credits + Copilot CLI + `gh-aw` workflows.",
+    "private": "100% FREE Git files + Copilot Free AI Credits + Copilot CLI.",
+    "workaround": "Keep `AGENTS.md` concise (<150 lines) to maximize accuracy and minimize AI Credit burn."
+  }
+]

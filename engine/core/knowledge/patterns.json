@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Dark/Light Adaptive Hero (<picture>)",
+    "tag": "GFM Mastery",
+    "code": "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/banner-dark.svg\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"./docs/banner-light.svg\">\n  <img alt=\"Project Banner\" src=\"./docs/banner-light.svg\" width=\"100%\">\n</picture>"
+  },
+  {
+    "title": "Native GFM Alerts + Mermaid Architecture",
+    "tag": "GFM Mastery",
+    "code": "> [!TIP]\n> Try it instantly in GitHub Codespaces (120 core-hours/month free).\n\n```mermaid\nflowchart LR\n  PR[\"Pull Request\"] --> CI[\"Actions CI + Cache\"]\n  CI --> Summary[\"$GITHUB_STEP_SUMMARY\"]\n  CI --> Pages[\"actions/deploy-pages\"]\n```"
+  },
+  {
+    "title": "Concise 2026 AGENTS.md (<150 lines)",
+    "tag": "AI Readiness",
+    "code": "# AGENTS.md\n## Stack\nNode 22 ESM, TypeScript, Vitest\n\n## Commands\n- Install: `npm ci`\n- Test: `npm test`\n- Lint/Types: `npm run lint && npm run typecheck`\n\n## Guardrails\n- Never commit secrets or disable lint rules.\n- Update unit tests for every behavior change."
+  },
+  {
+    "title": "Grouped Dependabot (100% Free Public & Private)",
+    "tag": "Security",
+    "code": "# .github/dependabot.yml\nversion: 2\nupdates:\n  - package-ecosystem: \"github-actions\"\n    directory: \"/\"\n    schedule: { interval: \"weekly\" }\n    groups: { actions: { patterns: [\"*\"] } }\n  - package-ecosystem: \"npm\"\n    directory: \"/\"\n    schedule: { interval: \"weekly\" }\n    groups: { minor-patch: { update-types: [\"minor\", \"patch\"] } }"
+  },
+  {
+    "title": "Auto-Categorized Release Notes (.github/release.yml)",
+    "tag": "Releases",
+    "code": "# .github/release.yml\nchangelog:\n  exclude:\n    authors: [dependabot, renovate]\n  categories:\n    - title: \"New Features\"\n      labels: [enhancement, feature]\n    - title: \"Bug Fixes\"\n      labels: [bug, fix]\n    - title: \"Security\"\n      labels: [security]"
+  },
+  {
+    "title": "Hardened CI (Permissions + Concurrency + Summary)",
+    "tag": "CI/CD Actions",
+    "code": "permissions:\n  contents: read\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}\n# Public repos: set up the free security features in 2 min:\n# gh extension install GitHubSecurityLab/gh-secure && gh secure"
+  }
+]

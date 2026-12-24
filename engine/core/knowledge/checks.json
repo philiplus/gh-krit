@@ -1,0 +1,389 @@
+[
+  {
+    "id": "about_description",
+    "pillar": "first_impression",
+    "title": "Crisp About Description (35-160 chars)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Clear 1-line value proposition for GitHub search & unfurled cards."
+  },
+  {
+    "id": "website_url",
+    "pillar": "first_impression",
+    "title": "Live Website / Docs URL in About",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "1-click jump from sidebar to GitHub Pages, demo, or package."
+  },
+  {
+    "id": "topics",
+    "pillar": "first_impression",
+    "title": "Curated Repository Topics (3-10)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "Powers organic discovery on GitHub Topics and Explore."
+  },
+  {
+    "id": "social_preview",
+    "pillar": "first_impression",
+    "title": "Custom Social Preview (1280x640 OG)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "Replaces generic gray card when shared on Slack, Discord, X, LinkedIn."
+  },
+  {
+    "id": "visual_hook",
+    "pillar": "first_impression",
+    "title": "README Visual Hook (GIF / MP4 / Hero)",
+    "points": 4,
+    "effort": "medium",
+    "scope": "all",
+    "tip": "Drag-and-drop MP4 video or VHS terminal GIF above the fold."
+  },
+  {
+    "id": "badges",
+    "pillar": "first_impression",
+    "title": "High-Signal Badges (No Badge Soup)",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "2-6 functional badges (CI, release, license, Scorecard)."
+  },
+  {
+    "id": "clean_root",
+    "pillar": "first_impression",
+    "title": "Clean Root Tree (.gitignore & .editorconfig)",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Zero tracked .DS_Store, .env, or build artifacts."
+  },
+  {
+    "id": "readme_structure",
+    "pillar": "gfm_docs",
+    "title": "Substantial, Structured README",
+    "points": 3,
+    "effort": "medium",
+    "scope": "all",
+    "tip": "Logical H2 hierarchy powering GitHub's auto-generated Outline."
+  },
+  {
+    "id": "quickstart",
+    "pillar": "gfm_docs",
+    "title": "Copy-Paste Quickstart w/ Tagged Fences",
+    "points": 4,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Language-tagged fences unlock syntax highlighting + 1-click Copy."
+  },
+  {
+    "id": "alerts",
+    "pillar": "gfm_docs",
+    "title": "Native GitHub Alerts ([!NOTE]/[!TIP]/[!WARNING])",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Color-coded callouts instead of plain bold text."
+  },
+  {
+    "id": "diagrams",
+    "pillar": "gfm_docs",
+    "title": "Native Diagrams (Mermaid / GeoJSON / STL)",
+    "points": 2.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Dark-mode-adaptive diagrams in Git that never rot like PNGs."
+  },
+  {
+    "id": "theme_media",
+    "pillar": "gfm_docs",
+    "title": "Dark/Light Theme-Aware <picture> Media",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Modern prefers-color-scheme media queries (not legacy #gh-dark hashes)."
+  },
+  {
+    "id": "tables_details",
+    "pillar": "gfm_docs",
+    "title": "Tables & Progressive Disclosure (<details>)",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Collapse long flags/configs so README remains scannable."
+  },
+  {
+    "id": "docs_folder",
+    "pillar": "gfm_docs",
+    "title": "Versioned docs/ Folder or ARCHITECTURE.md",
+    "points": 1.5,
+    "effort": "medium",
+    "scope": "all",
+    "tip": "PR-reviewed docs that AI coding agents can read directly."
+  },
+  {
+    "id": "pages_or_demo",
+    "pillar": "pages_releases",
+    "title": "GitHub Pages (Actions) or Live Demo",
+    "points": 4,
+    "effort": "medium",
+    "scope": "private_adjusted",
+    "tip": "Public: actions/deploy-pages ($0). Private: Cloudflare Pages/Vercel."
+  },
+  {
+    "id": "semver_releases",
+    "pillar": "pages_releases",
+    "title": "Published SemVer GitHub Releases",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Populates Releases sidebar with version signals & upgrade notes."
+  },
+  {
+    "id": "release_notes_config",
+    "pillar": "pages_releases",
+    "title": "Auto Release Notes (.github/release.yml)",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Auto-categorizes PRs by label & filters dependabot noise."
+  },
+  {
+    "id": "release_assets",
+    "pillar": "pages_releases",
+    "title": "Release Assets / Packages / Immutable Releases",
+    "points": 1,
+    "effort": "medium",
+    "scope": "public_only",
+    "tip": "Enable Immutable Releases (GA Oct 2025) to lock tags + binaries."
+  },
+  {
+    "id": "ci_workflows",
+    "pillar": "cicd_actions",
+    "title": "Active GitHub Actions CI Workflows",
+    "points": 4,
+    "effort": "medium",
+    "scope": "all",
+    "tip": "Automated lint, typecheck, build, and test on push + PR."
+  },
+  {
+    "id": "ci_health",
+    "pillar": "cicd_actions",
+    "title": "Healthy Passing Rate on Default Branch",
+    "points": 3,
+    "effort": "medium",
+    "scope": "all",
+    "tip": "Keep recent default-branch runs >=80% green."
+  },
+  {
+    "id": "least_privilege",
+    "pillar": "cicd_actions",
+    "title": "Explicit Least-Privilege permissions:",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Declare contents: read at top level; scope writes per job."
+  },
+  {
+    "id": "concurrency",
+    "pillar": "cicd_actions",
+    "title": "Workflow concurrency: Cancellation",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Cancels superseded PR runs — huge saver on Free Private minutes."
+  },
+  {
+    "id": "caching",
+    "pillar": "cicd_actions",
+    "title": "Dependency / Build Caching (10 GB Free)",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "40-70% faster builds via setup-node/python cache or actions/cache."
+  },
+  {
+    "id": "step_summary",
+    "pillar": "cicd_actions",
+    "title": "Rich $GITHUB_STEP_SUMMARY / PR Feedback",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Render Markdown test/coverage tables directly on Actions summary."
+  },
+  {
+    "id": "security_policy",
+    "pillar": "security_supply_chain",
+    "title": "Security Policy (SECURITY.md)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Clear private disclosure path & supported versions."
+  },
+  {
+    "id": "dependabot",
+    "pillar": "security_supply_chain",
+    "title": "Dependabot (.github/dependabot.yml + actions)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "100% free on both Public & Private; use groups: to reduce PR noise."
+  },
+  {
+    "id": "rulesets",
+    "pillar": "security_supply_chain",
+    "title": "Branch Rulesets / Private Local Hooks",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "private_adjusted",
+    "tip": "Public: free Repository Rulesets. Private Free: pre-commit/Husky."
+  },
+  {
+    "id": "scanning",
+    "pillar": "security_supply_chain",
+    "title": "Code & Secret Scanning (gh secure / Gitleaks)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "private_adjusted",
+    "tip": "Public: CodeQL default setup + push protection (the gh-secure extension sets up both). Private Free: Gitleaks/Semgrep."
+  },
+  {
+    "id": "supply_chain",
+    "pillar": "security_supply_chain",
+    "title": "Supply Chain (Scorecard / SHA Pin / SLSA)",
+    "points": 2,
+    "effort": "medium",
+    "scope": "public_only",
+    "tip": "ossf/scorecard-action + actions/attest-build-provenance ($0 public)."
+  },
+  {
+    "id": "license",
+    "pillar": "community_dx",
+    "title": "Recognized OSI License (LICENSE)",
+    "points": 3,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "Standard SPDX license detected by GitHub Licensee."
+  },
+  {
+    "id": "contributing_coc",
+    "pillar": "community_dx",
+    "title": "CONTRIBUTING.md & CODE_OF_CONDUCT.md",
+    "points": 2.5,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "Can be inherited account-wide from a public <owner>/.github repo."
+  },
+  {
+    "id": "issue_forms",
+    "pillar": "community_dx",
+    "title": "Structured YAML Issue Forms (*.yml)",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Required dropdowns & repro fields beat plain Markdown templates."
+  },
+  {
+    "id": "pr_template",
+    "pillar": "community_dx",
+    "title": "Pull Request Template",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Short checklist: Summary, Testing, Screenshots."
+  },
+  {
+    "id": "devcontainer",
+    "pillar": "community_dx",
+    "title": "Codespaces Devcontainer (.devcontainer)",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Unlocks 1-click cloud dev via GitHub Free's 120 core-hrs/mo."
+  },
+  {
+    "id": "ownership_files",
+    "pillar": "community_dx",
+    "title": "CODEOWNERS / FUNDING.yml / CITATION.cff",
+    "points": 1,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Contextual polish for teams, OSS sponsors, or academic projects."
+  },
+  {
+    "id": "discussions",
+    "pillar": "governance_alive",
+    "title": "GitHub Discussions Enabled",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "public_only",
+    "tip": "Routes Q&A and ideas out of Issues into a searchable forum."
+  },
+  {
+    "id": "labels",
+    "pillar": "governance_alive",
+    "title": "Curated Label Taxonomy",
+    "points": 1.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Structured type:*/area:* + good first issue labels."
+  },
+  {
+    "id": "roadmap",
+    "pillar": "governance_alive",
+    "title": "Roadmap Visibility (Projects v2 / Milestones)",
+    "points": 1.5,
+    "effort": "medium",
+    "scope": "all",
+    "tip": "Free Projects v2 Table, Board, and Roadmap views."
+  },
+  {
+    "id": "cadence",
+    "pillar": "governance_alive",
+    "title": "Active Maintenance Cadence",
+    "points": 1.5,
+    "effort": "deep",
+    "scope": "all",
+    "tip": "Recent commits/releases or clean archival when retired."
+  },
+  {
+    "id": "agents_md",
+    "pillar": "ai_agent_readiness",
+    "title": "Universal Agent Context (AGENTS.md)",
+    "points": 3.5,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "#1 lever for Copilot, Antigravity, Claude Code & Codex (<150 lines)."
+  },
+  {
+    "id": "copilot_instructions",
+    "pillar": "ai_agent_readiness",
+    "title": "Copilot Repo & Scoped Instructions",
+    "points": 2,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": ".github/copilot-instructions.md + .github/instructions/*.instructions.md."
+  },
+  {
+    "id": "custom_agents",
+    "pillar": "ai_agent_readiness",
+    "title": "Custom Agents / Prompts / gh-aw Workflows",
+    "points": 1.5,
+    "effort": "medium",
+    "scope": "all",
+    "tip": ".github/agents/*.agent.md or gh-aw Markdown agentic workflows."
+  },
+  {
+    "id": "llms_deprecations",
+    "pillar": "ai_agent_readiness",
+    "title": "llms.txt & Zero 2026 Deprecations",
+    "points": 1,
+    "effort": "quick-win",
+    "scope": "all",
+    "tip": "Flags retired GitHub Models URLs; rewards machine-readable llms.txt."
+  }
+]
