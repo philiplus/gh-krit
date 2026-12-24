@@ -1,0 +1,10 @@
+# Android toolchain. The SDK itself lives in ~/Android/Sdk.
+[tools]
+android-cli = "1.1.17205650"
+rust = { version = "1.100.0", targets = "aarch64-linux-android,x86_64-linux-android" }
+java = "temurin-21"
+"cargo:cargo-ndk" = "4.1.2"
+
+[env]
+ANDROID_HOME = "{{env.HOME}}/Android/Sdk"
+ANDROID_NDK_HOME = "{{env.HOME}}/Android/Sdk/ndk/30.0.16248370"
