@@ -312,7 +312,7 @@ impl<'a> Context<'a> {
 
             "discussions" => gh(&|g| if g.discussions { pass("Discussions are on.") } else { fail("Discussions are off.") }),
             "labels" => gh(&|g| {
-                const DEFAULT: &[&str] = &["bug", "documentation", "duplicate", "enhancement", "good first issue", "help wanted", "invalid", "question", "wontfix"];
+                const DEFAULT: &[&str] = &["accessibility", "bug", "documentation", "duplicate", "enhancement", "good first issue", "help wanted", "invalid", "question", "wontfix"];
                 let own = g.labels.iter().filter(|l| !DEFAULT.contains(&l.as_str())).count();
                 match (g.labels.len(), own) {
                     (0, _) => fail("No labels."),

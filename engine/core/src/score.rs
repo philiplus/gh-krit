@@ -182,6 +182,14 @@ mod tests {
     }
 
     #[test]
+    fn labels_github_adds_itself_dont_count() {
+        let github = ["accessibility", "bug", "documentation", "duplicate", "enhancement", "good first issue", "help wanted", "invalid", "question", "wontfix"];
+        let facts = GitHubFacts { labels: github.map(Into::into).to_vec(), ..Default::default() };
+        let c = critique(&snap(Visibility::Public, Some(facts)), None).unwrap();
+        assert_eq!(c.finding("labels").unwrap().evidence, "Only GitHub's default labels.");
+    }
+
+    #[test]
     fn unknown_never_costs_points() {
         let c = critique(&snap(Visibility::Public, None), None).unwrap();
         // One 2-point check is all we can see of Pages & Releases; it mustn't act for all 10.
