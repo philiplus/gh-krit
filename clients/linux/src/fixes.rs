@@ -21,7 +21,7 @@ pub fn fill(win: &Rc<Window>, data: &Arc<Loaded>) {
     let who = data.access.login.as_deref().unwrap_or_default();
     let about_files = if local {
         "Written to the folder, not committed".to_string()
-    } else if can_send(data) {
+    } else if data.snap.can_send_files() {
         "Sent together as one pull request".into()
     } else {
         format!("Preview only: {who} can't push to this repository")
@@ -88,11 +88,6 @@ pub fn fill(win: &Rc<Window>, data: &Arc<Loaded>) {
     }
 }
 
-/// Whether this account may deliver file fixes to the target.
-fn can_send(data: &Loaded) -> bool {
-    data.snap.github.as_ref().is_none_or(|g| g.can_push && !g.archived)
-}
-
 fn evidence<'a>(f: &Fix, data: &'a Loaded) -> &'a str {
     data.critique.finding(&f.check).map_or("", |c| c.evidence.as_str())
 }
@@ -125,8 +120,8 @@ fn review_files(win: &Rc<Window>, data: &Arc<Loaded>, ids: Vec<usize>) {
     } else {
         ("Open pull request", format!("Opens one pull request on {} as {who}, with {}. Nothing is merged.", data.snap.name, count(edits.len())))
     };
-    let about = if can_send(data) { about } else { format!("{who} can't push to {}, so this is only a preview.", data.snap.name) };
-    let go = gtk::Button::builder().label(action).css_classes(["suggested-action"]).visible(can_send(data)).build();
+    let about = if data.snap.can_send_files() { about } else { format!("{who} can't push to {}, so this is only a preview.", data.snap.name) };
+    let go = gtk::Button::builder().label(action).css_classes(["suggested-action"]).visible(data.snap.can_send_files()).build();
     let bar = gtk::Box::builder().spacing(12).margin_top(10).margin_bottom(10).margin_start(12).margin_end(12).build();
     let label = text(&about, &["dim-label"]);
     label.set_hexpand(true);

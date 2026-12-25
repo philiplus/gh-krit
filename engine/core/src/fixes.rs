@@ -9,6 +9,7 @@ use crate::workflow::Workflow;
 use serde::Serialize;
 
 #[derive(Debug, Clone, Serialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Fix {
     /// Unique in a plan. The check's id, with a suffix when a check has several fixes.
     pub id: String,
@@ -22,6 +23,7 @@ pub struct Fix {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum FixKind {
     Files(Vec<FileFix>),
     Setting(SettingFix),
@@ -30,6 +32,7 @@ pub enum FixKind {
 }
 
 #[derive(Debug, Clone, Serialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct FileFix {
     pub path: String,
     pub change: Change,
@@ -37,6 +40,7 @@ pub struct FileFix {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum Change {
     Create(String),
     Append(String),
@@ -46,6 +50,7 @@ pub enum Change {
 
 /// The result of all selected fixes on one file.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct FileEdit {
     pub path: String,
     pub before: Option<String>,
@@ -53,6 +58,7 @@ pub struct FileEdit {
 }
 
 #[derive(Debug, Clone, Serialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct SettingFix {
     pub key: SettingKey,
     pub current: String,
@@ -63,6 +69,7 @@ pub struct SettingFix {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum SettingKey {
     Description,
     Homepage,

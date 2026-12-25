@@ -6,6 +6,7 @@ use crate::snapshot::Target;
 use std::process::Command;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Account {
     pub login: String,
     pub active: bool,
@@ -72,6 +73,11 @@ impl Access {
     /// For local folders, which need no account.
     pub fn none() -> Access {
         Access { login: None, token: None }
+    }
+
+    /// A token from somewhere other than `gh`. `login` is only shown to the user.
+    pub fn from_token(login: Option<String>, token: String) -> Access {
+        Access { login, token: Some(token) }
     }
 
     pub fn account(login: &str) -> Result<Access> {

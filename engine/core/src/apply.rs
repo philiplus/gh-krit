@@ -12,6 +12,7 @@ use std::path::{Component, Path};
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum Applied {
     PullRequest { url: String },
     Files(Vec<String>),

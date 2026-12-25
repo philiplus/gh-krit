@@ -112,6 +112,12 @@ pub enum Pages {
 }
 
 impl Snapshot {
+    /// Whether file fixes can be delivered: always to a folder, and to a GitHub repo when the
+    /// account that read it may push.
+    pub fn can_send_files(&self) -> bool {
+        self.github.as_ref().is_none_or(|g| g.can_push && !g.archived)
+    }
+
     /// The tracked path equal to one of `names`, ignoring case.
     pub fn find(&self, names: &[&str]) -> Option<&str> {
         names.iter().find_map(|n| {
