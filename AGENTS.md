@@ -47,5 +47,6 @@ Can't finish? Push what you have, write down where you stopped, move the task ba
 
 - Rust core. Swift and Kotlin bindings come from UniFFI. The core's types carry its derives behind a feature, so no type is written twice and the desktop builds don't include it. C# has only a third-party generator that lags behind UniFFI, so try it before building on it.
 - Order: Linux, then Android, then Windows, then macOS and iPhone (no Mac here, so those build on GitHub's runners).
-- Sign-in uses the accounts in `gh`. **Later: both**, with our own browser sign-in (OAuth device flow, token in the system keyring) when `gh` isn't there. Phones need it from the start. It belongs in `auth.rs` as another way to make an `Access`.
+- Two ways to sign in, both ending in an `Access` (`auth.rs`): the accounts in `gh`, and our own browser sign-in (`signin.rs`, OAuth device flow). `gh` wins when both have the account, because the browser sign-in only reaches repos our GitHub App is installed on. `login@browser` picks the browser one.
+- The browser sign-in is kept in the system keyring. Phone apps pass in their own `SecretStore`. Never write a token to a file or a log.
 - The GitHub App for that sign-in is `gh-krit`, owned by `philiplus`: client id `Iv23liN6GTz1KiWLHYEC` (public, safe to ship), device flow on, tokens expire. It can only be used by `philiplus` until the owner opens it to everyone. Never put its private key or a client secret in the repo or an app.

@@ -47,10 +47,10 @@ impl GitHubAccess {
         GitHubAccess(crate::Access::from_token(login, token))
     }
 
-    /// An account `gh` is signed in to. Desktop only.
+    /// An account from `accounts`. Desktop only.
     #[uniffi::constructor]
-    pub fn from_gh(login: String) -> Result<Self> {
-        Ok(GitHubAccess(crate::Access::account(&login)?))
+    pub fn from_account(account: &Account) -> Result<Self> {
+        Ok(GitHubAccess(crate::Access::account(&account.id())?))
     }
 
     /// Enough for a local folder.
@@ -114,10 +114,98 @@ impl Repository {
     }
 }
 
-/// The accounts `gh` is signed in to. Desktop only.
+/// The accounts `gh` is signed in to, and the browser sign-in in the system keyring. Desktop only.
 #[uniffi::export]
-pub fn gh_accounts() -> Result<Vec<Account>> {
+pub fn accounts() -> Result<Vec<Account>> {
     Ok(crate::accounts()?)
+}
+
+#[derive(Debug, thiserror::Error, uniffi::Error)]
+pub enum StoreError {
+    #[error("{reason}")]
+    Failed { reason: String },
+}
+
+impl From<uniffi::UnexpectedUniFFICallbackError> for StoreError {
+    fn from(e: uniffi::UnexpectedUniFFICallbackError) -> Self {
+        StoreError::Failed { reason: e.reason }
+    }
+}
+
+/// Keeps one secret text for the browser sign-in. The app implements it with what the system
+/// protects: the Android Keystore or the Apple Keychain, never a plain file.
+#[uniffi::export(foreign)]
+pub trait SecretStore: Send + Sync {
+    fn load(&self) -> std::result::Result<Option<String>, StoreError>;
+    fn save(&self, secret: String) -> std::result::Result<(), StoreError>;
+    fn clear(&self) -> std::result::Result<(), StoreError>;
+}
+
+struct Theirs(Arc<dyn SecretStore>);
+
+impl crate::TokenStore for Theirs {
+    fn load(&self) -> crate::Result<Option<String>> {
+        self.0.load().map_err(|e| Error::Auth(e.to_string()))
+    }
+    fn save(&self, secret: &str) -> crate::Result<()> {
+        self.0.save(secret.into()).map_err(|e| Error::Auth(e.to_string()))
+    }
+    fn clear(&self) -> crate::Result<()> {
+        self.0.clear().map_err(|e| Error::Auth(e.to_string()))
+    }
+}
+
+/// A sign-in under way: show the code, open the URL, and call `wait` off the UI thread.
+#[derive(uniffi::Object)]
+pub struct BrowserSignIn(crate::SignIn);
+
+#[uniffi::export]
+impl BrowserSignIn {
+    #[uniffi::constructor]
+    pub fn start() -> Result<Self> {
+        Ok(BrowserSignIn(crate::SignIn::start()?))
+    }
+
+    pub fn code(&self) -> String {
+        self.0.code.clone()
+    }
+
+    pub fn url(&self) -> String {
+        self.0.url.clone()
+    }
+
+    /// Returns once the user is done on GitHub, up to 15 minutes later.
+    pub fn wait(&self, store: Arc<dyn SecretStore>) -> Result<GitHubAccess> {
+        Ok(GitHubAccess(self.0.wait(Arc::new(Theirs(store)))?))
+    }
+
+    /// Makes `wait` stop with an error.
+    pub fn cancel(&self) {
+        self.0.cancel()
+    }
+}
+
+/// The sign-in from an earlier run, if there is one. Tokens renew themselves.
+#[uniffi::export]
+pub fn signed_in(store: Arc<dyn SecretStore>) -> Result<Option<Arc<GitHubAccess>>> {
+    Ok(crate::Access::signed_in(Arc::new(Theirs(store)))?.map(|a| Arc::new(GitHubAccess(a))))
+}
+
+/// Forgets the sign-in on this device. `revoke_url` is where the user ends it on GitHub.
+#[uniffi::export]
+pub fn sign_out(store: Arc<dyn SecretStore>) -> Result<()> {
+    Ok(crate::sign_out(&Theirs(store))?)
+}
+
+/// Where the user picks the repositories a browser sign-in may reach.
+#[uniffi::export]
+pub fn install_url() -> String {
+    crate::INSTALL_URL.into()
+}
+
+#[uniffi::export]
+pub fn revoke_url() -> String {
+    crate::REVOKE_URL.into()
 }
 
 #[uniffi::export]

@@ -1,6 +1,7 @@
 use crate::auth::Access;
 use crate::error::{Error, Result};
 use crate::model::Visibility;
+use crate::signin::INSTALL_URL;
 use crate::snapshot::{GitHubFacts, MAX_WORKFLOWS, Pages, Release, Snapshot, Target, is_workflow, wanted};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -10,20 +11,23 @@ const API: &str = "https://api.github.com";
 /// Larger files are skipped; nothing the checks read should be near this.
 const MAX_BYTES: u64 = 400_000;
 
-pub(crate) struct Client<'a> {
-    agent: ureq::Agent,
-    token: &'a str,
+pub(crate) fn agent() -> ureq::Agent {
+    ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(30)))
+        .http_status_as_error(false)
+        .https_only(true)
+        .build()
+        .into()
 }
 
-impl<'a> Client<'a> {
-    pub fn new(access: &'a Access) -> Result<Client<'a>> {
-        let agent = ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(30)))
-            .http_status_as_error(false)
-            .https_only(true)
-            .build()
-            .into();
-        Ok(Client { agent, token: access.token()? })
+pub(crate) struct Client {
+    agent: ureq::Agent,
+    token: String,
+}
+
+impl Client {
+    pub fn new(access: &Access) -> Result<Client> {
+        Ok(Client { agent: agent(), token: access.token()? })
     }
 
     pub fn call(&self, method: &str, path: &str, body: Option<&Value>) -> Result<Value> {
@@ -59,6 +63,10 @@ impl<'a> Client<'a> {
                 if let Some(m) = e["message"].as_str().or(e.as_str()) {
                     message.push_str(&format!("; {m}"));
                 }
+            }
+            // What GitHub says when our app isn't installed there, in words that help.
+            if message.starts_with("Resource not accessible by integration") {
+                message = format!("the gh-krit app isn't allowed to do this here; install it on this repository: {INSTALL_URL}");
             }
             return Err(Error::GitHub { status, message });
         }
@@ -116,8 +124,9 @@ pub(crate) fn read(owner: &str, name: &str, access: &Access) -> Result<Snapshot>
     let vars = json!({"owner": owner, "name": name});
     let r = gh.graphql(FACTS, vars.clone()).map_err(|e| match e {
         Error::GitHub { status: 404, .. } => Error::Invalid(format!(
-            "{owner}/{name} doesn't exist, or {} can't see it",
-            access.login.as_deref().unwrap_or("this account")
+            "{owner}/{name} doesn't exist, or {} can't see it{}",
+            access.login.as_deref().unwrap_or("this account"),
+            if access.through_app() { format!("; if it's private, install the gh-krit app on it: {INSTALL_URL}") } else { String::new() }
         )),
         e => e,
     })?;
@@ -214,7 +223,8 @@ pub(crate) fn read(owner: &str, name: &str, access: &Access) -> Result<Snapshot>
         Some(a) => exists(a)?.map(|a| a.is_some()),
         None => None,
     };
-    let projects = projects.ok().and_then(|v| v["projectsV2"]["totalCount"].as_u64());
+    // An app is only told about public projects, so its zero may hide private ones.
+    let projects = projects.ok().and_then(|v| v["projectsV2"]["totalCount"].as_u64()).filter(|n| *n > 0 || !access.through_app());
 
     let names = |v: &Value, f: &dyn Fn(&Value) -> String| -> Vec<String> {
         v.as_array().into_iter().flatten().map(f).filter(|n| !n.is_empty()).collect()

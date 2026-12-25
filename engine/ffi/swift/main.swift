@@ -32,4 +32,16 @@ do {
 } catch KritError.SignIn(let message) {
     check(!message.isEmpty, "the error has a message")
 }
+
+final class Memory: SecretStore, @unchecked Sendable {
+    var secret: String?
+    init(_ secret: String?) { self.secret = secret }
+    func load() throws -> String? { secret }
+    func save(secret: String) throws { self.secret = secret }
+    func clear() throws { secret = nil }
+}
+let memory = Memory("something")
+try signOut(store: memory)
+check(memory.secret == nil, "signing out clears the store")
+check(try signedIn(store: memory) == nil, "nobody is signed in")
 print("ok")
