@@ -57,6 +57,21 @@ pub struct FileEdit {
     pub after: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
+pub struct DiffLine {
+    pub text: String,
+    pub added: bool,
+}
+
+impl FileEdit {
+    /// The file after the edit. Fixes only ever add lines, so walking both texts is an exact diff.
+    pub fn lines(&self) -> Vec<DiffLine> {
+        let mut old = self.before.as_deref().unwrap_or("").lines().peekable();
+        self.after.lines().map(|l| DiffLine { text: l.into(), added: old.next_if_eq(&l).is_none() }).collect()
+    }
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct SettingFix {

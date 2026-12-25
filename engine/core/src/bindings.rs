@@ -2,7 +2,7 @@
 //!
 //! Every call that reaches GitHub, a folder or `gh` blocks: call it off the UI thread.
 
-use crate::{Account, Applied, Archetype, Capability, Check, Critique, Effort, Error, FileEdit, Fix, Pattern, Pillar, Scope, SettingFix, Snapshot, Target, Weights};
+use crate::{Account, Applied, Archetype, Capability, Check, Critique, DiffLine, Effort, Error, FileEdit, Fix, Pattern, Pillar, Scope, SettingFix, Snapshot, Target, Weights};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -78,6 +78,15 @@ impl Repository {
     pub fn open(target: String, access: Arc<GitHubAccess>) -> Result<Self> {
         let snap = crate::read(&Target::parse(&target)?, &access.0)?;
         Ok(Repository { snap, access })
+    }
+
+    /// The same for GitHub only, for phones: a folder path is refused before anything is read.
+    #[uniffi::constructor]
+    pub fn open_on_github(target: String, access: Arc<GitHubAccess>) -> Result<Self> {
+        match Target::parse(&target)? {
+            Target::GitHub { .. } => Repository::open(target, access),
+            Target::Local { .. } => Err(KritError::Other("Type owner/repo or paste a GitHub URL.".into())),
+        }
     }
 
     /// Without an archetype id, the kind of repository is detected. Fast enough for the UI thread.
@@ -231,6 +240,12 @@ pub fn free_tier() -> Vec<Capability> {
 #[uniffi::export]
 pub fn patterns() -> Vec<Pattern> {
     crate::knowledge::patterns().to_vec()
+}
+
+/// For showing a preview: the file after the edit, with its new lines marked.
+#[uniffi::export]
+pub fn diff_lines(edit: &FileEdit) -> Vec<DiffLine> {
+    edit.lines()
 }
 
 #[uniffi::export]

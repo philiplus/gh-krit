@@ -14,3 +14,10 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
+  - package-ecosystem: "gradle"
+    directory: "/clients/android"
+    schedule:
+      interval: "weekly"
+    groups:
+      gradle:
+        patterns: ["*"]

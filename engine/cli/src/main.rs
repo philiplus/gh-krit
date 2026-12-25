@@ -252,20 +252,11 @@ fn preview(snap: &Snapshot, fixes: &[&Fix]) -> Result<()> {
     }
     for e in combine(snap, fixes)? {
         say!("\n--- {} {}", e.path, if e.before.is_some() { "(edit)" } else { "(new)" });
-        for l in diff_lines(&e) {
-            say!("{l}");
+        for l in e.lines() {
+            say!("{} {}", if l.added { '+' } else { ' ' }, l.text);
         }
     }
     Ok(())
-}
-
-/// Every fix only adds lines, so a two-pointer walk is an exact diff.
-fn diff_lines(e: &FileEdit) -> Vec<String> {
-    let mut old = e.before.as_deref().unwrap_or("").lines().peekable();
-    e.after
-        .lines()
-        .map(|l| if old.peek() == Some(&l) { old.next(); format!("  {l}") } else { format!("+ {l}") })
-        .collect()
 }
 
 fn report(c: &Critique, all: bool) {

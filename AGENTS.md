@@ -9,7 +9,7 @@ Critiques a GitHub repo or local folder on 43 checks, scores it, and applies fix
   - `snapshot.rs` is read once by `github.rs` or `local.rs`; `checks.rs` only looks at it and does no I/O.
 - `engine/cli` (`gh-krit`), `engine/mcp` (`gh-krit-mcp`): thin wrappers.
 - `engine/ffi` (`krit-ffi`): packages the core as one native library for Kotlin and Swift. What they can call is in `engine/core/src/bindings.rs`, behind the core's `bindings` feature. The generated code isn't committed.
-- `clients/linux` (`gh-krit-app`): GTK 4 + libadwaita. `clients/android` has its toolchain and setup steps, but no app yet. The others are empty.
+- `clients/linux` (`gh-krit-app`): GTK 4 + libadwaita. `clients/android`: Kotlin + Jetpack Compose, GitHub repos only. The others are empty.
 
 ## Commands
 
@@ -18,6 +18,7 @@ Critiques a GitHub repo or local folder on 43 checks, scores it, and applies fix
 - Bindings: `cd engine/ffi && mise exec -- ./test.sh kotlin` (`swift` needs `swiftc`; CI runs it on a Mac)
 - Run: `mise exec -- cargo run -p krit-cli -- check .`
 - Linux app: `mise exec -- cargo run -p krit-linux -- owner/repo`
+- Android app: `cd clients/android && mise exec -- ./gradlew assembleDebug lintDebug` (its README has the setup)
 - Install for this user: `clients/linux/install.sh`
 
 ## Picking up work
