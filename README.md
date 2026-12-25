@@ -6,13 +6,24 @@ It covers first impressions, docs, releases, CI, security, community, governance
 
 ## Install
 
-You need [mise](https://mise.jdx.dev), [GitHub CLI](https://cli.github.com) signed in with `gh auth login`, and GTK 4 with libadwaita 1.6 or newer for the app.
+You need [mise](https://mise.jdx.dev), and GTK 4 with libadwaita 1.6 or newer for the app.
 
 ```sh
 clients/linux/install.sh
 ```
 
 This puts `gh-krit`, `gh-krit-mcp` and `gh-krit-app` in `~/.local/bin`, and adds the app to your launcher.
+
+## Sign in
+
+If you use [GitHub CLI](https://cli.github.com), gh-krit uses the accounts you're signed in to there. Otherwise, sign in with your browser: run `gh-krit login`, or use the account button in the app.
+
+A browser sign-in can score any public repo. To read private repos or apply fixes, [choose which repos gh-krit may reach](https://github.com/apps/gh-krit/installations/new). The sign-in is kept in your system's keyring; `gh-krit logout` removes it.
+
+Local folders need no account.
+
+> [!NOTE]
+> Until the first release, only the owner of this repo can use the browser sign-in.
 
 ## Usage
 

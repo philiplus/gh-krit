@@ -16,3 +16,16 @@ serde_yaml_ng = "0.10.0"
 thiserror = "2.0.24"
 uniffi = { workspace = true, optional = true }
 ureq = { version = "3.6.0", features = ["json"] }
+
+# The system keyring, for the browser sign-in.
+[target.'cfg(any(target_os = "linux", target_os = "macos", windows))'.dependencies]
+keyring-core = "1.1.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus-secret-service-keyring-store = { version = "2.0.0", features = ["crypto-rust"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1.0.3", features = ["keychain"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = { version = "1.1.0", default-features = false }

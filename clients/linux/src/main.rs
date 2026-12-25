@@ -1,5 +1,6 @@
 //! The Linux client. It draws what `krit-core` returns and holds no rules of its own.
 
+mod account;
 mod critique;
 mod fixes;
 mod reference;

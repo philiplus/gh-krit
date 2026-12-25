@@ -2,6 +2,7 @@ use clap::{Parser, Subcommand};
 use krit_core::*;
 use std::io::{IsTerminal, Write};
 use std::process::ExitCode;
+use std::sync::Arc;
 
 /// `println!` that ends quietly when the reader goes away, as in `gh-krit check … | head`.
 macro_rules! say {
@@ -27,7 +28,7 @@ struct Source {
     /// Weigh the checks for this kind of repo: default, oss-library, web-app, portfolio-showcase, private-team
     #[arg(long = "as", value_name = "KIND")]
     archetype: Option<String>,
-    /// The gh account to use
+    /// The account to use: a login, or an entry from `gh-krit accounts`
     #[arg(long, value_name = "LOGIN")]
     account: Option<String>,
 }
@@ -71,8 +72,12 @@ enum Cmd {
     Matrix,
     /// Copyable examples
     Patterns,
-    /// List the accounts gh is signed in to
+    /// List the accounts from gh and from `gh-krit login`
     Accounts,
+    /// Sign in to GitHub with your browser, if you don't use gh
+    Login,
+    /// Forget the browser sign-in on this computer
+    Logout,
 }
 
 fn main() -> ExitCode {
@@ -205,8 +210,18 @@ fn run(cmd: Cmd) -> Result<ExitCode> {
         }
         Cmd::Accounts => {
             for a in accounts()? {
-                say!("{}{}", a.login, if a.active { " (active in gh)" } else { "" });
+                say!("{}{}", a.id(), if a.active && a.source == krit_core::Source::Gh { " (active in gh)" } else { "" });
             }
+        }
+        Cmd::Login => {
+            let s = SignIn::start()?;
+            say!("Open {} and enter this code: {}\nWaiting…", s.url, s.code);
+            let access = s.wait(Arc::new(SystemStore))?;
+            say!("Signed in as {}.\nFor private repos and to apply fixes, choose the repos gh-krit may reach: {INSTALL_URL}", access.login.unwrap_or_default());
+        }
+        Cmd::Logout => {
+            sign_out(&SystemStore)?;
+            say!("Signed out on this computer. To take the permission back on GitHub too: {REVOKE_URL}");
         }
     }
     Ok(ExitCode::SUCCESS)

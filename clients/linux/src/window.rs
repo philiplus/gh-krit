@@ -1,5 +1,5 @@
 use crate::widgets::Page;
-use crate::{critique, fixes, reference};
+use crate::{account, critique, fixes, reference};
 use adw::prelude::*;
 use gtk::{gio, glib};
 use krit_core::*;
@@ -25,7 +25,7 @@ pub struct Window {
     entry: gtk::Entry,
     kind: gtk::DropDown,
     account: gtk::DropDown,
-    accounts: RefCell<Vec<String>>,
+    accounts: RefCell<Vec<Account>>,
     data: RefCell<Option<Arc<Loaded>>>,
     /// Goes up with each request, so a slow old answer can't replace a newer one.
     turn: Cell<u32>,
@@ -39,6 +39,7 @@ pub fn open(app: &adw::Application, target: Option<String>) {
     kinds.extend(knowledge::archetypes().iter().map(|a| a.name.as_str()));
     let kind = gtk::DropDown::from_strings(&kinds);
     kind.set_tooltip_text(Some("Kind of repository, which sets the weights"));
+    let sign_in = account::button();
     let account = gtk::DropDown::from_strings(&["Any account"]);
     account.set_tooltip_text(Some("GitHub account to read and apply with"));
 
@@ -69,7 +70,9 @@ pub fn open(app: &adw::Application, target: Option<String>) {
     let switcher = adw::ViewSwitcher::builder().stack(&stack).policy(adw::ViewSwitcherPolicy::Wide).build();
 
     let view = adw::ToolbarView::builder().content(&stack).build();
-    view.add_top_bar(&adw::HeaderBar::builder().title_widget(&switcher).build());
+    let header = adw::HeaderBar::builder().title_widget(&switcher).build();
+    header.pack_end(&sign_in);
+    view.add_top_bar(&header);
     view.add_top_bar(&bar);
     // The bar is about one repository; the last three pages aren't.
     stack.connect_visible_child_name_notify(move |s| {
@@ -113,15 +116,8 @@ pub fn open(app: &adw::Application, target: Option<String>) {
         });
     });
     let w = win.clone();
-    glib::spawn_future_local(async move {
-        // Folders work without gh, so a failure here only matters once GitHub is needed.
-        if let Ok(Ok(all)) = gio::spawn_blocking(accounts).await {
-            let mut names = vec!["Any account".to_string()];
-            names.extend(all.iter().map(|a| a.login.clone()));
-            w.account.set_model(Some(&gtk::StringList::new(&names.iter().map(String::as_str).collect::<Vec<_>>())));
-            w.accounts.replace(all.into_iter().map(|a| a.login).collect());
-        }
-    });
+    sign_in.connect_clicked(move |b| account::clicked(&w, b));
+    win.load_accounts(false);
     win.root.present();
     if let Some(t) = target {
         win.entry.set_text(&t);
@@ -151,6 +147,30 @@ impl Window {
         self.toasts.add_toast(t);
     }
 
+    /// Fills the list of accounts, and selects the browser sign-in if asked.
+    pub fn load_accounts(self: &Rc<Self>, select_browser: bool) {
+        let w = self.clone();
+        glib::spawn_future_local(async move {
+            // Folders work without an account, so a failure here only matters once GitHub is needed.
+            let all = gio::spawn_blocking(accounts).await.ok().and_then(Result::ok).unwrap_or_default();
+            let mut names = vec!["Any account".to_string()];
+            names.extend(all.iter().map(|a| match a.source {
+                Source::Gh => a.login.clone(),
+                Source::Browser => format!("{} (browser)", a.login),
+            }));
+            w.account.set_model(Some(&gtk::StringList::new(&names.iter().map(String::as_str).collect::<Vec<_>>())));
+            let browser = all.iter().position(|a| a.source == Source::Browser);
+            w.accounts.replace(all);
+            if let (true, Some(i)) = (select_browser, browser) {
+                w.account.set_selected(i as u32 + 1);
+            }
+        });
+    }
+
+    pub fn browser_login(&self) -> Option<String> {
+        self.accounts.borrow().iter().find(|a| a.source == Source::Browser).map(|a| a.login.clone())
+    }
+
     fn archetype(&self) -> Option<&'static str> {
         let i = self.kind.selected().checked_sub(1)?;
         knowledge::archetypes().get(i as usize).map(|a| a.id.as_str())
@@ -163,7 +183,7 @@ impl Window {
             Ok(t) => t,
             Err(e) => return self.toast(&e.to_string()),
         };
-        let login = self.account.selected().checked_sub(1).and_then(|i| self.accounts.borrow().get(i as usize).cloned());
+        let login = self.account.selected().checked_sub(1).and_then(|i| self.accounts.borrow().get(i as usize).map(Account::id));
         let kind = self.archetype();
         let turn = self.turn.get() + 1;
         self.turn.set(turn);

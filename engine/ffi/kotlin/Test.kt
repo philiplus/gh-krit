@@ -3,6 +3,12 @@ import io.github.philiplus.ghkrit.engine.*
 import java.io.File
 import kotlin.io.path.createTempDirectory
 
+class Memory(var secret: String? = null, private val broken: Boolean = false) : SecretStore {
+    override fun load() = if (broken) throw StoreException.Failed("locked") else secret
+    override fun save(secret: String) { this.secret = secret }
+    override fun clear() { secret = null }
+}
+
 fun main() {
     check(checks().size == 43)
     check(archetypes().all { it.weights.values.sum() == 100.0 })
@@ -30,8 +36,20 @@ fun main() {
         folder.deleteRecursively()
     }
 
+    check(signedIn(Memory()) == null)
+    val memory = Memory("something")
+    signOut(memory)
+    check(memory.secret == null)
+    fails<KritException.SignIn> { signedIn(Memory(broken = true)) }
+
     val token = System.getenv("KRIT_TEST_TOKEN")
     if (token.isNullOrEmpty()) return println("ok, without GitHub (KRIT_TEST_TOKEN isn't set)")
+    BrowserSignIn.start().use { s ->
+        check(s.code().length == 9 && s.url().startsWith("https://github.com/"))
+        s.cancel()
+        fails<KritException.SignIn> { s.wait(memory) }
+        check(memory.secret == null)
+    }
     GitHubAccess.fromToken(null, token).use { access ->
         Repository.open("philiplus/gh-krit", access).use { repo ->
             val c = repo.critique()
