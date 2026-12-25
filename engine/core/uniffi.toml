@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "io.github.philiplus.ghkrit.engine"
+cdylib_name = "krit_ffi"
+generate_immutable_records = true
+
+[bindings.swift]
+module_name = "KritEngine"

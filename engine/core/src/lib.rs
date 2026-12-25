@@ -1,8 +1,13 @@
 //! The gh-krit engine. Every client, the CLI and the MCP server call this crate and only draw
 //! what it returns; rules, scoring and wording live here and in `knowledge/`.
 
+#[cfg(feature = "bindings")]
+uniffi::setup_scaffolding!();
+
 mod apply;
 mod auth;
+#[cfg(feature = "bindings")]
+mod bindings;
 mod checks;
 mod error;
 mod fixes;

@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum Visibility {
     Public,
     Private,
@@ -10,6 +11,7 @@ pub enum Visibility {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum Effort {
     QuickWin,
     Medium,
@@ -29,6 +31,7 @@ impl Effort {
 /// Which repositories a check counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum Scope {
     All,
     PublicOnly,
@@ -47,21 +50,35 @@ impl Scope {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Pillar {
     pub id: String,
     pub name: String,
 }
 
+/// Pillar id to weight, in a fixed order.
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Weights(pub BTreeMap<String, f64>);
+
+impl std::ops::Deref for Weights {
+    type Target = BTreeMap<String, f64>;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Archetype {
     pub id: String,
     pub name: String,
     pub description: String,
-    /// Pillar id to weight. The weights add up to 100.
-    pub weights: BTreeMap<String, f64>,
+    /// They add up to 100.
+    pub weights: Weights,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Check {
     pub id: String,
     pub pillar: String,
@@ -73,6 +90,7 @@ pub struct Check {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Capability {
     pub category: String,
     pub name: String,
@@ -82,6 +100,7 @@ pub struct Capability {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Pattern {
     pub title: String,
     pub tag: String,
@@ -90,6 +109,7 @@ pub struct Pattern {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "bindings", derive(uniffi::Enum))]
 pub enum Status {
     Pass,
     Partial,
@@ -101,6 +121,7 @@ pub enum Status {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Finding {
     pub check: Check,
     pub status: Status,
@@ -113,6 +134,7 @@ pub struct Finding {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct PillarScore {
     pub pillar: Pillar,
     /// The archetype's weight, less the share of the pillar we couldn't see.
@@ -122,15 +144,17 @@ pub struct PillarScore {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Tally {
-    pub pass: usize,
-    pub partial: usize,
-    pub fail: usize,
-    pub unknown: usize,
-    pub not_applicable: usize,
+    pub pass: u32,
+    pub partial: u32,
+    pub fail: u32,
+    pub unknown: u32,
+    pub not_applicable: u32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "bindings", derive(uniffi::Record))]
 pub struct Critique {
     pub name: String,
     pub summary: String,

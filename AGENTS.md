@@ -8,12 +8,14 @@ Critiques a GitHub repo or local folder on 43 checks, scores it, and applies fix
   - `knowledge/*.json`: the rubric, weights, free-tier matrix and patterns. Wording and points change here, not in code.
   - `snapshot.rs` is read once by `github.rs` or `local.rs`; `checks.rs` only looks at it and does no I/O.
 - `engine/cli` (`gh-krit`), `engine/mcp` (`gh-krit-mcp`): thin wrappers.
+- `engine/ffi` (`krit-ffi`): packages the core as one native library for Kotlin and Swift. What they can call is in `engine/core/src/bindings.rs`, behind the core's `bindings` feature. The generated code isn't committed.
 - `clients/linux` (`gh-krit-app`): GTK 4 + libadwaita. `clients/android` has its toolchain and setup steps, but no app yet. The others are empty.
 
 ## Commands
 
 - Test: `mise exec -- cargo test`
 - Lint: `mise exec -- cargo clippy --workspace --all-targets`
+- Bindings: `cd engine/ffi && mise exec -- ./test.sh kotlin` (`swift` needs `swiftc`; CI runs it on a Mac)
 - Run: `mise exec -- cargo run -p krit-cli -- check .`
 - Linux app: `mise exec -- cargo run -p krit-linux -- owner/repo`
 - Install for this user: `clients/linux/install.sh`
@@ -43,7 +45,7 @@ Can't finish? Push what you have, write down where you stopped, move the task ba
 
 ## Decisions
 
-- Rust core. Swift and Kotlin bindings will come from UniFFI. C# has only a third-party generator that lags behind UniFFI, so try it before building on it.
+- Rust core. Swift and Kotlin bindings come from UniFFI. The core's types carry its derives behind a feature, so no type is written twice and the desktop builds don't include it. C# has only a third-party generator that lags behind UniFFI, so try it before building on it.
 - Order: Linux, then Android, then Windows, then macOS and iPhone (no Mac here, so those build on GitHub's runners).
 - Sign-in uses the accounts in `gh`. **Later: both**, with our own browser sign-in (OAuth device flow, token in the system keyring) when `gh` isn't there. Phones need it from the start. It belongs in `auth.rs` as another way to make an `Access`.
 - The GitHub App for that sign-in is `gh-krit`, owned by `philiplus`: client id `Iv23liN6GTz1KiWLHYEC` (public, safe to ship), device flow on, tokens expire. It can only be used by `philiplus` until the owner opens it to everyone. Never put its private key or a client secret in the repo or an app.

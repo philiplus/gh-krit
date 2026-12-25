@@ -1,0 +1,4 @@
+# For test.sh kotlin.
+[tools]
+kotlin = "2.5.0"
+java = "temurin-21"
