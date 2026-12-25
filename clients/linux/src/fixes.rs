@@ -167,21 +167,19 @@ fn count(n: usize) -> String {
     format!("{n} file{}", if n == 1 { "" } else { "s" })
 }
 
-/// The file with added lines highlighted. Fixes only ever add lines.
+/// The file, with added lines highlighted when it already existed.
 fn diff(e: &FileEdit) -> gtk::ScrolledWindow {
     let w = code("");
     let Some(v) = w.child().and_downcast::<gtk::TextView>() else { return w };
     let b = v.buffer();
     let added = gtk::TextTag::builder().name("added").paragraph_background_rgba(&gtk::gdk::RGBA::new(0.2, 0.75, 0.35, 0.16)).build();
     b.tag_table().add(&added);
-    let mut old = e.before.as_deref().unwrap_or("").lines().peekable();
-    let mut lines = e.after.lines().peekable();
+    let mut lines = e.lines().into_iter().peekable();
     while let Some(l) = lines.next() {
-        let same = old.next_if_eq(&l).is_some();
         let end = if lines.peek().is_some() { "\n" } else { "" };
         let mut at = b.end_iter();
-        let line = format!("{l}{end}");
-        if same || e.before.is_none() { b.insert(&mut at, &line) } else { b.insert_with_tags(&mut at, &line, &[&added]) }
+        let line = format!("{}{end}", l.text);
+        if !l.added || e.before.is_none() { b.insert(&mut at, &line) } else { b.insert_with_tags(&mut at, &line, &[&added]) }
     }
     w
 }

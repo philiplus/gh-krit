@@ -24,7 +24,7 @@ mod workflow;
 pub use apply::{Applied, apply_files, apply_setting};
 pub use auth::{Access, Account, Source, accounts};
 pub use error::{Error, Result};
-pub use fixes::{Change, FileEdit, FileFix, Fix, FixKind, SettingFix, SettingKey, combine, plan};
+pub use fixes::{Change, DiffLine, FileEdit, FileFix, Fix, FixKind, SettingFix, SettingKey, combine, plan};
 pub use model::*;
 pub use score::critique;
 pub use signin::{INSTALL_URL, REVOKE_URL, SignIn, SystemStore, TokenStore, sign_out};

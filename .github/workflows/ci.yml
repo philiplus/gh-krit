@@ -40,3 +40,19 @@ jobs:
       - run: rustup toolchain install 1.100.0 --profile minimal && rustup default 1.100.0
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: engine/ffi/test.sh kotlin
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NDK: 30.0.16248370
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.100.0 --profile minimal --target aarch64-linux-android,x86_64-linux-android && rustup default 1.100.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo install --locked cargo-ndk@4.1.2
+      - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK" "platforms;android-37.2" > /dev/null'
+      - run: ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK" ./gradlew --console=plain assembleDebug lintDebug
+        working-directory: clients/android

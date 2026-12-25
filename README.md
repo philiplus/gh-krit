@@ -14,6 +14,8 @@ clients/linux/install.sh
 
 This puts `gh-krit`, `gh-krit-mcp` and `gh-krit-app` in `~/.local/bin`, and adds the app to your launcher.
 
+There's an early Android app too. It isn't released yet, so you [build it yourself](clients/android/README.md).
+
 ## Sign in
 
 If you use [GitHub CLI](https://cli.github.com), gh-krit uses the accounts you're signed in to there. Otherwise, sign in with your browser: run `gh-krit login`, or use the account button in the app.
@@ -61,7 +63,8 @@ flowchart LR
   C[engine/core<br>reads, checks, scores, fixes] --> CLI[gh-krit]
   C --> MCP[gh-krit-mcp]
   C --> A[Linux app]
-  C -.-> P[Android, Windows, macOS, iPhone: planned]
+  C --> D[Android app]
+  C -.-> P[Windows, macOS, iPhone: planned]
 ```
 
 ## Licence

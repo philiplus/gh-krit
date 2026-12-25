@@ -30,6 +30,7 @@ fun main() {
                 check(after.score > before.score + 15) { "${before.score} -> ${after.score}" }
             }
             fails<KritException.Other> { Repository.open("not a repo", nobody) }
+            fails<KritException.Other> { Repository.openOnGithub(folder.path, nobody) }
             fails<KritException.SignIn> { Repository.open("cli/cli", nobody) }
         }
     } finally {
