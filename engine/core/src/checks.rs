@@ -327,7 +327,7 @@ impl<'a> Context<'a> {
                     Some(g) if g.projects.unwrap_or(0) > 0 => pass("Has a linked project."),
                     Some(g) if g.open_milestones > 0 => pass(format!("{}.", plural(g.open_milestones as usize, "open milestone"))),
                     _ if file.is_some() => part(0.6, "Has a roadmap file, but no project or milestones."),
-                    Some(g) if g.projects.is_none() => unknown("No milestones, and gh can't see Projects. To allow it: gh auth refresh -s read:project"),
+                    Some(g) if g.projects.is_none() => unknown("No milestones, and this sign-in can't see every project. With gh, allow it with: gh auth refresh -s read:project"),
                     Some(_) => fail("No linked project or open milestones."),
                     None => unknown(NEEDS_GITHUB),
                 }

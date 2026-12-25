@@ -126,7 +126,7 @@ pub(crate) fn read(owner: &str, name: &str, access: &Access) -> Result<Snapshot>
         Error::GitHub { status: 404, .. } => Error::Invalid(format!(
             "{owner}/{name} doesn't exist, or {} can't see it{}",
             access.login.as_deref().unwrap_or("this account"),
-            if access.needs_install() { format!("; if it's private, install the gh-krit app on it: {INSTALL_URL}") } else { String::new() }
+            if access.through_app() { format!("; if it's private, install the gh-krit app on it: {INSTALL_URL}") } else { String::new() }
         )),
         e => e,
     })?;
@@ -223,7 +223,8 @@ pub(crate) fn read(owner: &str, name: &str, access: &Access) -> Result<Snapshot>
         Some(a) => exists(a)?.map(|a| a.is_some()),
         None => None,
     };
-    let projects = projects.ok().and_then(|v| v["projectsV2"]["totalCount"].as_u64());
+    // An app is only told about public projects, so its zero may hide private ones.
+    let projects = projects.ok().and_then(|v| v["projectsV2"]["totalCount"].as_u64()).filter(|n| *n > 0 || !access.through_app());
 
     let names = |v: &Value, f: &dyn Fn(&Value) -> String| -> Vec<String> {
         v.as_array().into_iter().flatten().map(f).filter(|n| !n.is_empty()).collect()

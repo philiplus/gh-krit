@@ -150,9 +150,14 @@ impl Access {
         }
     }
 
-    /// Our GitHub App only reaches private repositories, and only writes, where it's installed.
-    pub(crate) fn needs_install(&self) -> bool {
-        matches!(self.token, Token::Stored(_))
+    /// Whether this acts through our GitHub App. That only reaches private repositories, and only
+    /// writes, where it's installed.
+    pub(crate) fn through_app(&self) -> bool {
+        match &self.token {
+            Token::Stored(_) => true,
+            Token::Fixed(t) => t.starts_with("ghu_"),
+            Token::None => false,
+        }
     }
 
     /// The account to use when none was named: the one pinned with `git config github.account` in
